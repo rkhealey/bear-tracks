@@ -1,0 +1,9 @@
+{
+  "name": "@fido/shared",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./api-error-codes": "./src/api-error-codes.ts",
+    "./tokens.css": "./tokens.css"
+  }
+}

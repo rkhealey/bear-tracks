@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fido
 
-## Getting Started
+A nutrition tracker: the React Native app, its API, and a web playground for
+trying AI APIs and animations.
 
-First, run the development server:
+## Setup
+
+Needs Node 24 and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm use
+pnpm install
+cp apps/api/.env.example apps/api/.env.local   # then add your OpenRouter key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run these from the top folder.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command              | What it does                                |
+| -------------------- | ------------------------------------------- |
+| `pnpm storybook`     | App screens in the browser, on port 6007    |
+| `pnpm mobile`        | The app; press `i` for iOS, `a` for Android |
+| `pnpm api`           | API and playground, on port 3000            |
+| `pnpm storybook:api` | Playground components, on port 6006         |
+| `pnpm lint`          | ESLint, for both apps                       |
+| `pnpm typecheck`     | TypeScript, for both apps                   |
+| `pnpm build`         | Production build of the API                 |
 
-## Learn More
+`pnpm --filter api db:generate` writes a migration from the database schema.
 
-To learn more about Next.js, take a look at the following resources:
+## Docs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Product](docs/product.md)
+- [Features and decisions](docs/checklist.md)
+- [Architecture](docs/architecture.md)
+- [Coding standards](docs/coding_%20standards.md)

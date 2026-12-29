@@ -1,0 +1,7 @@
+/* Imported in parts, not as "tailwindcss", so utilities stay unlayered and win
+   over React Native Web's own styles. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+@import "@fido/shared/tokens.css";
