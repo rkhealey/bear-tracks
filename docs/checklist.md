@@ -12,12 +12,12 @@ item to two sentences at most; the detail lives in [product.md](product.md).
 
 ## Build now: first release
 
-Photograph a meal, correct it, save it, and see how many plants you've eaten
-this week. No Fido yet.
+Photograph a meal, correct it, save it, see its nutrients, and see how
+many plants you've eaten this week. No Bear yet.
 
 ### Foundations
 
-- [ ] **Schema update:** Link meal items straight to ingredients, so plants can be counted without nutrient data.
+- [ ] **Schema update:** Link meal items straight to ingredients, so plants can be counted without nutrient data. Save each one's grams and preparation (raw, cooked, pickled and so on).
 - [ ] **Live database:** Create the Neon project and apply the migration.
 - [ ] **Anonymous accounts:** Created on first launch, with nothing to fill in.
 - [ ] **AI limits:** Per-user photo limits, a limit on new accounts and a daily spending cap.
@@ -26,14 +26,20 @@ this week. No Fido yet.
 
 ### Meals
 
-- [ ] **Photo logging:** AI suggests the foods and ingredients. The user confirms before anything is saved.
+- [ ] **Photo logging:** AI suggests the foods and ingredients, and the user confirms before anything is saved. The endpoint and playground page are built, but not yet tested with a real key.
 - [ ] **Edit and delete:** Change or remove meals, foods and ingredients. Users can also add them by hand.
-- [ ] **Ingredient list:** A few hundred common ingredients, each marked as a plant or not.
+- [ ] **Ingredient list:** A few hundred common ingredients with Australian names, each marked as a plant or not. Start this only once the database is set up.
 - [ ] **Weekly plant count:** Counts different plant foods towards a target of 30.
+
+### Nutrients
+
+- [ ] **Food data:** Import nutrients, vitamins and minerals from the Australian Food Composition Database and USDA, after checking the Australian licence and coverage. Link each common ingredient and preparation to one entry per source.
+- [ ] **Other names:** Each ingredient lists its other names, so aubergine and eggplant find the same entry.
+- [ ] **Nutrient breakdown:** Totals for each meal and day, calculated in code and shown as approximate. Say when an ingredient has no data.
 
 ### Preferences
 
-- [ ] **Preferences screen:** Save and edit allergies, diet, goals, likes and dislikes. Nothing acts on them until Fido arrives.
+- [ ] **Preferences screen:** Save and edit allergies, diet, goals, likes and dislikes. Nothing acts on them until Bear arrives.
 
 ### Release
 
@@ -43,8 +49,10 @@ this week. No Fido yet.
 
 ### Decisions needed
 
-- [ ] **Database region:** Where will most users be?
+- [ ] **Database region:** Proposed: Sydney, to match the Australian food data.
 - [ ] **Photo model:** Compare options on accuracy and cost, using real food photos.
+- [ ] **Varieties:** Proposed: purple and orange carrots are both "carrot", with the variety saved as a note. Split them only when nutrients differ a lot, such as white and brown rice.
+- [ ] **Coriander:** Proposed: leaf and seed are separate ingredients, with cilantro as another name for the leaf.
 - [ ] **Look and feel:** The app's font, colours and design tokens.
 
 ## Build later
@@ -55,21 +63,21 @@ this week. No Fido yet.
 - [ ] **App checks:** App Attest and Play Integrity, to block fake clients. Needed before promoting the app widely.
 - [ ] **Apple and Google sign-in:** Optional, so a lost phone doesn't mean lost history.
 
-### Fido
+### Bear
 
 - [ ] **Basic chat:** The endpoint is built, but hasn't been tested with a real OpenRouter key.
-- [ ] **Chat with context:** Fido knows the user's preferences, recent meals and today's summary.
+- [ ] **Chat with context:** Bear knows the user's preferences, recent meals and today's summary.
 - [ ] **Mirroring:** Recent meals set one of three moods, which drives both the animation and the tone.
-- [ ] **Character animation:** Replace the sample van with Fido's own Rive file, covering all three moods.
-- [ ] **Allergy checks:** Enforced in code, never left to the AI. Must ship with Fido's first food suggestions.
+- [ ] **Character animation:** Replace the sample van with Bear's own Rive file, covering all three moods.
+- [ ] **Allergy checks:** Enforced in code, never left to the AI. Must ship with Bear's first food suggestions.
 - [ ] **Allergen review:** Tag allergens on common foods. Allergy checks depend on it.
-- [ ] **Disordered eating safeguards:** A gentler path without targets or numbers. Must ship with Fido.
-- [ ] **"Did you like it?":** Fido asks about new foods and remembers the answer.
+- [ ] **Disordered eating safeguards:** A gentler path without targets or numbers. Must ship with Bear.
+- [ ] **"Did you like it?":** Bear asks about new foods and remembers the answer.
 
 ### Nutrition
 
-- [ ] **Food data:** Import nutrients from USDA FoodData Central.
-- [ ] **Daily summary:** Totals such as protein, calculated in code.
+- [ ] **More countries:** Add food data for other countries, such as CoFID for the UK. Each needs its own import, links and licence check.
+- [ ] **Polyphenols:** Add after vitamins and minerals. Check whether Phenol-Explorer's licence allows commercial use.
 - [ ] **Seasonal foods:** Suggest what's in season in the user's region.
 - [ ] **Nutrition library:** Searchable guidance (RAG) on topics such as polyphenols.
 
@@ -99,4 +107,8 @@ this week. No Fido yet.
 - [x] **Onboarding:** Every question can be skipped.
 - [x] **Targets:** Users choose their own, with a suggested default.
 - [x] **Photos:** Deleted after analysis.
-- [x] **First release:** Photo logging, editing, plant counts and preferences. Fido the character comes later.
+- [x] **Nutrients:** Looked up in our own food table and added up in code, never supplied by the AI. In the first release, except polyphenols.
+- [x] **Food sources:** Use the entry for the user's country, then USDA, then show "no data", and never blend sources. Start with Australia and add other countries when there are enough users.
+- [x] **User's country:** Comes from the phone's region setting, not its location, and can be changed in preferences. Changing it never alters saved meals.
+- [x] **Name:** The app is Bear Tracks, and its character is Bear for now. Check trademarks, app stores and domains before publishing.
+- [x] **First release:** Photo logging, editing, nutrients, plant counts and preferences. Bear the character comes later.

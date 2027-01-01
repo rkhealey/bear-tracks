@@ -1,22 +1,22 @@
 # Product
 
-Fido is a nutrition tracker and accountability partner: a React Native app
+Bear Tracks is a nutrition tracker and accountability partner: a React Native app
 with an animated character the user can talk to.
 
-Status: this describes the whole product. The first release leaves out Fido
-the character, and [checklist.md](checklist.md) lists what it includes. Only a
-basic chat endpoint is built so far.
+Status: this describes the whole product. The first release leaves out Bear
+the character, and [checklist.md](checklist.md) lists what it includes. Only
+basic chat and photo analysis endpoints are built so far.
 
-## Fido, the character
+## Bear, the character
 
 - Supportive, empathetic, and a knowledgeable nutrition guide and coach.
-- Mirrors the user. After a big night of drinking and greasy food, Fido is
+- Mirrors the user. After a big night of drinking and greasy food, Bear is
   couch-bound too, and might suggest a giant glass of water and some
   raspberries.
 - Knows the user's preferences, usual foods and recent meals, and checks them
   before suggesting anything.
 
-Examples of what Fido should be able to say:
+Examples of what Bear should be able to say:
 
 - "You've already eaten 20 different plant foods this week, let's try to make
   it to thirty."
@@ -26,15 +26,15 @@ Examples of what Fido should be able to say:
 ## Principles
 
 1. **Code works out the facts; the model does the talking.** Totals, plant
-   counts and Fido's state are calculated and handed to the model. It never
+   counts and Bear's state are calculated and handed to the model. It never
    adds up numbers itself.
 2. **Allergies are hard rules, checked in code.** A food whose allergens
    haven't been reviewed is unknown, not safe. If the user skipped the allergy
-   question, Fido doesn't assume they have none.
+   question, Bear doesn't assume they have none.
 3. **Suggestions respect diets and dislikes.** Code removes disliked foods, and
-   foods ruled out by a strict diet such as plant-based only, before Fido sees
+   foods ruled out by a strict diet such as plant-based only, before Bear sees
    the options. Looser diets and goals only guide.
-4. **Mirroring is company, not punishment.** Fido never shames the user and
+4. **Mirroring is company, not punishment.** Bear never shames the user and
    never rewards undereating. Signs of disordered eating get a gentler path,
    without targets or numbers.
 5. **Meals, photos and chats are sensitive.** Users can delete everything. Use
@@ -45,12 +45,15 @@ Examples of what Fido should be able to say:
 - **Photos:** a vision model suggests foods and portions, the user confirms or
   corrects them, and only then is the meal saved. Photos are deleted after
   analysis.
-- **Nutrients:** from USDA FoodData Central, stored per 100g.
+- **Nutrients:** stored per 100g and matched on ingredient and preparation, such
+  as raw, cooked or pickled. Each food records its source: we use the entry for
+  the user's country, then USDA, and never blend the two. The first country is
+  Australia. A food with no match shows "no data", never zero. Amounts are shown as approximate.
 - **Seasonal food:** a table by region and month.
 - **Usual foods:** a query over past meals, by frequency and meal type.
 - **Ingredients:** "anchovies" is one ingredient however many ways the food data
   lists it. Plant counts, seasons, opinions and allergies use ingredients.
-- **Fido's state:** calculated on the server from recent meals. The same value
+- **Bear's state:** calculated on the server from recent meals. The same value
   drives the animation and the tone of the chat, so they always match.
 - **Targets:** the user chooses their own, with a sensible suggested default.
 - **RAG:** only for written guidance, such as why polyphenols matter. It will
@@ -76,12 +79,12 @@ Onboarding and the preferences screen edit the same data.
 
 - **Onboarding** asks a few skippable questions: allergies, diet, goals, and
   foods they don't like. Timezone and region come from the phone.
-- **The preferences screen** shows all of that plus targets and everything Fido
+- **The preferences screen** shows all of that plus targets and everything Bear
   has learned, so the user can correct any of it at any time.
-- **Fido learns too.** After a new food it might ask "Did you like the
+- **Bear learns too.** After a new food it might ask "Did you like the
   anchovies?" At most one question a day, and never twice about one food.
 - **A dislike is not an allergy.** If someone says a food made their mouth itch,
-  Fido asks whether to record an allergy. Fido never removes one.
+  Bear asks whether to record an allergy. Bear never removes one.
 - Logging a disliked food is fine and gets no comment.
 
 ## Accounts and security
@@ -108,9 +111,9 @@ All under `/api/v1`.
 | `/preferences`        | Everything on the preferences screen    | Planned           |
 | `/dishes`             | List, search, star, rename and delete   | Planned           |
 | `/meals`              | Save, list, edit and delete meals       | Planned           |
-| `POST /meals/analyze` | Photo in, suggested items out           | Planned           |
-| `GET /today`          | Totals, plant count and Fido's state    | Planned           |
-| `POST /chat`          | Talk to Fido                            | Built, no context |
+| `POST /meals/analyze` | Photo in, suggested items out           | Built, no auth    |
+| `GET /today`          | Totals, plant count and Bear's state    | Planned           |
+| `POST /chat`          | Talk to Bear                            | Built, no context |
 
 ## Build order
 
@@ -120,8 +123,9 @@ later. This is the order for the first release:
 1. Database, anonymous accounts and AI limits
 2. Ingredient list, and saving, editing and deleting meals
 3. Photo logging
-4. Weekly plant count
-5. Preferences
+4. Food data and nutrient breakdown
+5. Weekly plant count
+6. Preferences
 
 ## Database
 

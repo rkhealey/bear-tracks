@@ -62,7 +62,7 @@ export const allergies = pgTable(
 
 export const opinion = pgEnum("opinion", ["liked", "disliked"]);
 
-/** Set from onboarding, the preferences screen, or an answer to Fido. */
+/** Set from onboarding, the preferences screen, or an answer to Bear. */
 export const foodOpinions = pgTable(
   "food_opinions",
   {
@@ -72,9 +72,9 @@ export const foodOpinions = pgTable(
     ingredientId: uuid("ingredient_id")
       .notNull()
       .references(() => ingredients.id, { onDelete: "cascade" }),
-    /** Null when Fido asked and got no clear answer. */
+    /** Null when Bear asked and got no clear answer. */
     opinion: opinion(),
-    /** Set when Fido asks, so it never asks about the same food twice. */
+    /** Set when Bear asks, so it never asks about the same food twice. */
     askedAt: timestamp("asked_at", { withTimezone: true }),
   },
   (table) => [

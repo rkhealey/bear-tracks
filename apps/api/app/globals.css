@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fido/shared/tokens.css";
+@import "@bear-tracks/shared/tokens.css";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

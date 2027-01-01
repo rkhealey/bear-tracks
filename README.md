@@ -1,4 +1,4 @@
-# Fido
+# Bear Tracks
 
 A nutrition tracker: the React Native app, its API, and a web playground for
 trying AI APIs and animations.

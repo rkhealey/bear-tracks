@@ -5,7 +5,8 @@
 export type ApiErrorCode =
   | "invalid_request"
   | "auth_not_configured"
-  | "ai_not_configured";
+  | "ai_not_configured"
+  | "photo_analysis_failed";
 
 export type ApiErrorBody = {
   error: { code: ApiErrorCode; message: string };
