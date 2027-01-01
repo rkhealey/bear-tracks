@@ -18,7 +18,7 @@ Paths below are inside `apps/api/` unless they say otherwise.
 | `app/api/v1/`      | HTTP endpoints. The contract with the mobile app.             |
 | `app/playground/`  | One folder per experiment, linked from `app/page.tsx`.        |
 | `server/`          | Logic behind the endpoints. Imports `server-only`.            |
-| `server/db/`       | Drizzle schema. No `server-only`: drizzle-kit loads it.       |
+| `server/db/`       | Database client and Drizzle schema. No `server-only` in the schema: drizzle-kit loads it. |
 | `ui/`              | Web primitives for the playground, with stories beside them.  |
 | `constants/`       | Strings and settings.                                         |
 
@@ -117,6 +117,15 @@ On a physical phone, `API_URL` must be your computer's network address, not
 - Use state machines and data binding. Rive has deprecated playing animations
   by name and Rive Events.
 
+## Database
+
+- Query through `db` in `server/db/client.ts`. It uses `pg` with Vercel's
+  `attachDatabasePool`, over Neon's pooled `DATABASE_URL`.
+- To change the schema, edit `server/db/schema/`, then run `pnpm db:generate`
+  and `pnpm db:migrate` in `apps/api`. Migrations use `DATABASE_URL_UNPOOLED`
+  from `.env.local`, which currently points at the production branch.
+- `neon.ts` holds the Neon branch settings, applied with `neon deploy`.
+
 ## Storybook
 
 Each app has its own. Storybook builds with Vite, while Next uses Turbopack and
@@ -125,5 +134,4 @@ package in the repo on the same version.
 
 ## Still to decide
 
-- Which database driver to use, once the Neon project exists
 - Error reporting: `server/report-error.ts` only logs for now

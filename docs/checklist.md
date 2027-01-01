@@ -9,6 +9,7 @@ item to two sentences at most; the detail lives in [product.md](product.md).
 - [x] **Playground:** Pages for testing chat and the character in a browser.
 - [x] **Mobile app setup:** Expo app in the same repo, with screens built in Storybook. One sample screen so far.
 - [x] **Draft database schema:** Tables and a first migration, tested on a temporary Postgres.
+- [x] **Live database:** Neon project created, first migration applied, and tested through the running API.
 
 ## Build now: first release
 
@@ -18,7 +19,6 @@ many plants you've eaten this week. No Bear yet.
 ### Foundations
 
 - [ ] **Schema update:** Link meal items straight to ingredients, so plants can be counted without nutrient data. Save each one's grams and preparation (raw, cooked, pickled and so on).
-- [ ] **Live database:** Create the Neon project and apply the migration.
 - [ ] **Anonymous accounts:** Created on first launch, with nothing to fill in.
 - [ ] **AI limits:** Per-user photo limits, a limit on new accounts and a daily spending cap.
 - [ ] **Delete my data:** The user can delete their account and everything in it.
@@ -50,7 +50,6 @@ many plants you've eaten this week. No Bear yet.
 
 ### Decisions needed
 
-- [ ] **Database region:** Proposed: Sydney, to match the Australian food data.
 - [ ] **Photo model:** Compare options on accuracy and cost, using real food photos.
 - [ ] **Varieties:** Proposed: purple and orange carrots are both "carrot", with the variety saved as a note. Split them only when nutrients differ a lot, such as white and brown rice.
 - [ ] **Coriander:** Proposed: leaf and seed are separate ingredients, with cilantro as another name for the leaf.
@@ -101,7 +100,8 @@ many plants you've eaten this week. No Bear yet.
 - [x] **API:** The native app calls HTTP endpoints under `/api/v1`. API keys stay on the server.
 - [x] **One repo:** The API and mobile app live side by side and deploy separately.
 - [x] **AI provider:** OpenRouter.
-- [x] **Database:** Neon Postgres with Drizzle.
+- [x] **Database:** Neon Postgres with Drizzle, using the `pg` driver.
+- [x] **Database region:** Ohio (`us-east-2`).
 - [x] **Accounts:** Anonymous first, with sign-in added later.
 - [x] **Saving meals:** Save every meal, and make the recipe book the starred dishes.
 - [x] **Dish ingredients:** Start with those used in two of the last three times. With only one or two past meals, use the latest.
