@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.217",
-    "@fido/shared": "workspace:*",
+    "@bear-tracks/shared": "workspace:*",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@rive-app/react-webgl2": "^4.45.0",
     "ai": "^7.1.21",

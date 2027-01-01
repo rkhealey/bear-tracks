@@ -1,9 +1,10 @@
 {
-  "name": "@fido/shared",
+  "name": "@bear-tracks/shared",
   "version": "0.0.0",
   "private": true,
   "exports": {
     "./api-error-codes": "./src/api-error-codes.ts",
+    "./photo-analysis": "./src/photo-analysis.ts",
     "./tokens.css": "./tokens.css"
   }
 }

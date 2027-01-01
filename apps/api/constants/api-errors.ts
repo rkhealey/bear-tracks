@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "@fido/shared/api-error-codes";
+import type { ApiErrorCode } from "@bear-tracks/shared/api-error-codes";
 
 /** Error bodies returned by `/api/v1`. Clients branch on `code`, not `message`. */
 export const API_ERRORS = {
@@ -16,6 +16,11 @@ export const API_ERRORS = {
     status: 503,
     code: "ai_not_configured",
     message: "OPENROUTER_API_KEY is not set on the server.",
+  },
+  photoAnalysisFailed: {
+    status: 502,
+    code: "photo_analysis_failed",
+    message: "The photo couldn't be analysed. Please try again.",
   },
 } as const satisfies Record<
   string,

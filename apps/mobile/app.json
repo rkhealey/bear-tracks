@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Fido",
-    "slug": "fido",
+    "name": "Bear Tracks",
+    "slug": "bear-tracks",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "fido",
+    "scheme": "beartracks",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

@@ -21,7 +21,7 @@ export const User: Story = {
     message: {
       id: "1",
       role: "user",
-      parts: [{ type: "text", text: "Hello, Fido!" }],
+      parts: [{ type: "text", text: "Hello, Bear!" }],
     },
   },
 };

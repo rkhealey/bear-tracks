@@ -4,4 +4,4 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
-@import "@fido/shared/tokens.css";
+@import "@bear-tracks/shared/tokens.css";

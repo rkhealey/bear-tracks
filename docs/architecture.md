@@ -65,9 +65,9 @@ Paths below are inside `apps/api/` unless they say otherwise.
 
 The plan is in `docs/product.md`.
 
-`POST /api/v1/chat` spends OpenRouter credit, so it returns 503
-`auth_not_configured` in production builds. Replace that check with real auth
-and rate limiting before deploying it. Any new endpoint that costs money needs
+`POST /api/v1/chat` and `POST /api/v1/meals/analyze` spend OpenRouter credit, so
+they return 503 `auth_not_configured` in production builds. Replace that check
+with real auth and rate limiting before deploying them. Any new endpoint that costs money needs
 the same guard until then.
 
 ## AI
@@ -81,6 +81,14 @@ the same guard until then.
 - `/api/v1/chat` takes `{ messages: UIMessage[] }` and streams the AI SDK's UI
   message protocol. Once streaming starts the status is already 200, so later
   failures arrive as an `error` event in the stream.
+
+- `/api/v1/meals/analyze` takes a multipart form with a `photo` (JPEG, PNG or
+  WebP, up to 5 MB) and returns `PhotoAnalysis` from `packages/shared`. The
+  optional `model` field is for comparing models in the playground; the mobile
+  app should leave it out.
+- Photos only go to providers that keep no data (`zdr` in
+  `server/ai/analyze-photo.ts`). The OpenRouter account must also be set to
+  **ZDR only**, or it still allows storage for abuse checks.
 
 From the mobile app, use `useChat` with Expo's streaming `fetch`:
 
