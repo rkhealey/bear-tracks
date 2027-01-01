@@ -23,6 +23,7 @@ many plants you've eaten this week. No Bear yet.
 - [ ] **AI limits:** Per-user photo limits, a limit on new accounts and a daily spending cap.
 - [ ] **Delete my data:** The user can delete their account and everything in it.
 - [ ] **Error reporting:** Send errors to Sentry. They only go to the server log for now.
+- [ ] **Lint check:** GitHub Actions lints both apps on pull requests and on pushes to `main`. Tick once the first run passes.
 
 ### Meals
 
